@@ -16,7 +16,7 @@ window.ANFA = {
      Kosong ("") = tombol otomatis disembunyikan. */
   sosmed: {
     instagram: "https://www.instagram.com/riwashxanfa?avpt=MXM1bTEwa2V4b3h1MQ==",
-    tiktok: ""
+    tiktok: "https://www.tiktok.com/@riwash.1?_r=1&_t=ZS-9C2pniwgpRk"
   },
 
   /* ---------- Harga Pembukaan ----------
