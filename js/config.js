@@ -6,8 +6,8 @@
 window.ANFA = {
   /* ---------- WhatsApp (format internasional, tanpa + dan tanpa 0 di depan) ---------- */
   wa: {
-    nomor: "6285876007284",          // 0858-7600-7284
-    tampil: "0858-7600-7284",
+    nomor: "6287884676661",          // 0878-8467-6661
+    tampil: "0878-8467-6661",
     pesanUmum: "Halo ANFA Visual, saya mau tanya soal jasa desain/editing."
   },
 
@@ -67,9 +67,9 @@ window.ANFA = {
 
   /* ---------- Struk pesanan (teks yang terkirim ke WhatsApp) ---------- */
   struk: {
-    judul: "STRUK PESANAN",
-    slogan: "Design · Edit · Create",
-    penutup: "Harga akhir kita bahas di chat ya. Terima kasih sudah pesan di ANFA Visual!"
+    judul: "🧾 STRUK PESANAN 🧾",
+    slogan: "✨ Design · Edit · Create ✨",
+    penutup: "🙏 Harga akhir kita bahas di chat ya. Terima kasih sudah pesan di ANFA Visual! 💙"
   },
 
   /* ---------- Google Drive ----------
