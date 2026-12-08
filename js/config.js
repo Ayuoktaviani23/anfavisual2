@@ -12,10 +12,10 @@ window.ANFA = {
   },
 
   /* ---------- Sosmed (menyusul) ----------
-     Isi link profil lengkap, mis. "https://instagram.com/namaakun".
+     Isi link profil lengkap, mis. "https://instagram.com/riwashxanfa".
      Kosong ("") = tombol otomatis disembunyikan. */
   sosmed: {
-    instagram: "",
+    instagram: "https://www.instagram.com/riwashxanfa?avpt=MXM1bTEwa2V4b3h1MQ==",
     tiktok: ""
   },
 
