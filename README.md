@@ -8,6 +8,7 @@ Website satu halaman bergaya retro. Murni statis (HTML, CSS, JS): **tanpa databa
 anfa-visual/
 ├── index.html        halaman utama
 ├── css/style.css     tampilan
+├── css/intro.css     animasi kucing pembuka, galeri, FAQ
 ├── js/config.js      <-- SATU-SATUNYA file yang perlu kamu edit
 ├── js/main.js        logika (jam, pilih layanan, pesan WA, galeri Drive)
 ├── assets/           logo.png, favicon.svg

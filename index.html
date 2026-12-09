@@ -13,10 +13,16 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-<script>document.documentElement.className+=" js";</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Pixelify+Sans:wght@500;700&family=Poppins:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=" js";
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.className+=" pakai-intro";
+/* pengaman: kalau skrip lain gagal, intro tetap hilang */
+window.anfaAman=setTimeout(function(){document.documentElement.classList.remove("pakai-intro")},9000);}</script>
+<link rel="preload" as="image" href="assets/kucing-kiri.png">
+<link rel="preload" as="image" href="assets/kucing-kanan.png">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/intro.css">
 </head>
 <body>
 <a class="skip" href="#isi">Lewati ke isi halaman</a>
@@ -41,14 +47,10 @@
   </defs>
 </svg>
 
-<!-- Intro singkat (sekali per kunjungan, klik untuk lewati) -->
-<div class="boot" id="boot" hidden aria-hidden="true">
-  <div>
-    <img src="assets/logo.png" alt="" width="140" height="109">
-    <p class="boot__t">ANFA OS 1.0</p>
-    <div class="boot__bar"><i></i></div>
-    <p class="boot__s">Memuat kreativitas… klik untuk lewati</p>
-  </div>
+<!-- Intro: kucing terbuka, lalu langsung ke web -->
+<div class="boot" id="boot" role="img" aria-label="Pembuka ANFA Visual: kucing terbuka">
+  <div class="tirai tirai--kiri"><img src="assets/kucing-kiri.png" alt="" width="520" height="680"></div>
+  <div class="tirai tirai--kanan"><img src="assets/kucing-kanan.png" alt="" width="520" height="680"></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -151,7 +153,7 @@
         <div class="shop">
           <div class="shop__main">
             <p class="hint">Pilih jasa dan jumlahnya. Totalnya langsung muncul.</p>
-            <noscript><p class="note">Aktifkan JavaScript untuk memilih layanan, atau langsung <a href="https://wa.me/6285876007284">chat WhatsApp</a>.</p></noscript>
+            <noscript><p class="note">Aktifkan JavaScript untuk memilih layanan, atau langsung <a href="https://wa.me/6287884676661">chat WhatsApp</a>.</p></noscript>
             <ul class="grid" id="grid"></ul>
 
             <div class="fields" role="group" aria-label="Data pesanan">
@@ -208,6 +210,7 @@
     <div class="win">
       <div class="win__bar"><h2 class="win__title" id="h-porto">Contoh hasil kerja</h2><span class="win__ctrl"></span></div>
       <div class="win__body">
+        <p class="hint">Hasil karya tim kami. Klik gambarnya untuk lihat lebih besar.</p>
         <div id="portoBox"></div>
         <p class="more"><a class="btn" id="portoDrive" href="#" target="_blank" rel="noopener" hidden>Buka semua di Google Drive</a></p>
       </div>
@@ -219,6 +222,7 @@
     <div class="win">
       <div class="win__bar"><h2 class="win__title" id="h-testi">Kata pelanggan</h2><span class="win__ctrl"></span></div>
       <div class="win__body">
+        <p class="hint">Cerita dari pelanggan kami. Klik untuk membaca.</p>
         <div id="testiBox"></div>
         <p class="more"><a class="btn" id="testiDrive" href="#" target="_blank" rel="noopener" hidden>Lihat semua testimoni di Google Drive</a></p>
       </div>
@@ -229,7 +233,7 @@
   <section class="sec reveal" id="bantuan" aria-labelledby="h-faq">
     <div class="win">
       <div class="win__bar"><h2 class="win__title" id="h-faq">Pertanyaan umum</h2><span class="win__ctrl"></span></div>
-      <div class="win__body"><div class="faq" id="faq"></div></div>
+      <div class="win__body"><div class="faq" id="faq"></div><div class="tanya"><p><b>Masih ada yang bikin bingung?</b> Tanya langsung, gratis.</p><a class="btn btn--gold" id="faqWa" href="#" target="_blank" rel="noopener">Tanya via WhatsApp</a></div></div>
     </div>
   </section>
 
@@ -248,8 +252,9 @@
 <footer class="foot">
   <div class="foot__in">
     <span><b>ANFA VISUAL</b> · Design · Edit · Create</span>
-    <span>WhatsApp <span id="footWa">0858-7600-7284</span></span>
+    <span>WhatsApp <span id="footWa">0878-8467-6661</span></span>
     <span>© <span id="tahun">2026</span> ANFA Visual</span>
+    <button type="button" class="ulang" id="ulang">🐱 Putar ulang animasi</button>
   </div>
 </footer>
 

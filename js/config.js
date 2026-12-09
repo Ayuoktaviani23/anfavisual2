@@ -93,16 +93,17 @@ window.ANFA = {
     }
   },
 
-  /* ---------- Promo (opsional) ----------
-     Kode promo TIDAK divalidasi otomatis (website statis).
-     Pelanggan mengetik kode sendiri di kolom "Kode promo", kodenya ikut
-     tercetak di struk WhatsApp, lalu kamu yang konfirmasi.
-     Banner promo di bawah hanya pengumuman; aktif: true untuk menampilkannya. */
+  /* ---------- Promo (sama dengan di brosur) ----------
+     tampilkan: false = kodenya tidak diumumkan di web (cukup dari brosur).
+     Kalau pelanggan mengetik kode ini, struk otomatis memotong "diskon" persen.
+     Tetap cek kodenya di chat. aktif: false untuk mematikan promo. */
   promo: {
-    aktif: false,
-    judul: "Promo pelajar dan mahasiswa",
+    aktif: true,
+    tampilkan: false,
+    judul: "Diskon 20% semua jasa",
     keterangan: "Ketik kode di kolom Kode promo saat memesan.",
-    kode: "ISI-KODE-DI-SINI"
+    kode: "ANFA20",
+    diskon: 20
   },
 
   /* ---------- Angka bukti (opsional, isi hanya kalau datanya nyata) ---------- */
@@ -118,9 +119,13 @@ window.ANFA = {
 
   /* ---------- Tanya jawab (isi sesuai kebijakanmu) ---------- */
   faq: [
+    { t: "Berapa lama proses editing?", j: "Tergantung jenis dan tingkat kesulitannya. Perkiraannya: edit foto dan poster 1–2 hari, PPT 1–3 hari, video 2–3 hari, logo dan undangan digital 2–4 hari. Waktu pastinya kita sepakati di chat sebelum mulai." },
+    { t: "Bisa pesan mendadak atau deadline mepet?", j: "Tanyakan dulu lewat WhatsApp. Kalau antrean memungkinkan, kami bantu kerjakan lebih cepat." },
+    { t: "Apa saja yang perlu aku siapkan?", j: "Teks atau materi, foto atau video, logo (kalau ada), ukuran yang diinginkan, dan contoh desain yang kamu suka. Makin lengkap, makin cepat selesai." },
+    { t: "Bagaimana cara pesannya?", j: "Pilih jasa di bagian Hitung harga, isi nama dan kebutuhanmu, lalu tekan Kirim via WhatsApp. Struk pesananmu terisi otomatis." },
+    { t: "Hasilnya dikirim dalam bentuk apa?", j: "Sesuai kebutuhan, misalnya JPG, PNG, atau PDF untuk desain, PPTX untuk presentasi, dan MP4 untuk video. Sebutkan kalau butuh format tertentu." },
     { t: "Boleh revisi berapa kali?", j: "Ada 3x revisi ringan, misalnya ganti teks, warna, atau posisi elemen." },
-    { t: "Kenapa disebut Harga Pembukaan?", j: "Itu harga perkenalan selama masa pembukaan ANFA Visual. Harganya bisa berubah sewaktu-waktu, jadi pesan lebih awal lebih hemat." },
     { t: "Layanan yang aku mau tidak ada di daftar?", j: "Pilih Layanan Lainnya, tulis kebutuhanmu, dan harganya kita bahas di WhatsApp." },
-    { t: "Bagaimana cara pakai kode promo?", j: "Ketik kodenya di kolom Kode promo. Kode ikut tercetak di struk, lalu kami konfirmasi di chat." }
+    { t: "Kenapa disebut Harga Pembukaan?", j: "Itu harga perkenalan selama masa pembukaan ANFA Visual. Harganya bisa berubah sewaktu-waktu." }
   ]
 };

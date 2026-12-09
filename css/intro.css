@@ -1,0 +1,60 @@
+/* Intro kucing + penyempurnaan tampilan */
+body.booting{overflow:hidden}
+.boot{--f:min(42vw,270px,36vh);display:none;position:fixed;inset:0;z-index:300;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pakai-intro .boot{display:block}
+.terbuka.boot{pointer-events:none}
+.tirai{position:absolute;top:0;bottom:0;width:calc(50% + .5px);background:linear-gradient(180deg,#cfe0fb,#eef4ff 55%,#ffe3ea);
+  transition:transform 1.9s cubic-bezier(.76,0,.24,1),box-shadow .6s;will-change:transform}
+.tirai--kiri{left:0}
+.tirai--kanan{right:0}
+.tirai img{position:absolute;top:50%;width:var(--f);height:auto;max-width:none;opacity:0;transform:translateY(calc(-50% + 22px)) scale(.9);
+  transition:opacity 1s ease,transform 1.3s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
+.tirai--kiri img{right:0;transform-origin:100% 60%}
+.tirai--kanan img{left:0;transform-origin:0 60%}
+.tampil .tirai img{opacity:1;transform:translateY(-50%) scale(1);animation:napas 2.4s .9s ease-in-out infinite}
+@keyframes napas{50%{translate:0 -9px}}
+.terbuka .tirai{box-shadow:0 0 50px #102a7a40}
+.terbuka .tirai--kiri{transform:translateX(-101%)}
+.terbuka .tirai--kanan{transform:translateX(101%)}
+.terbuka .tirai img{transition:transform 1.9s cubic-bezier(.76,0,.24,1)}
+.terbuka .tirai--kiri img{transform:translateY(-50%) rotate(-7deg)}
+.terbuka .tirai--kanan img{transform:translateY(-50%) rotate(7deg)}
+
+/* Isi web muncul halus setelah kucing terbuka */
+.js .reveal.in{animation:muncul .9s cubic-bezier(.22,1,.36,1) both}
+.pakai-intro .reveal.in{animation-play-state:paused}
+.pakai-intro.intro-buka .reveal.in{animation-play-state:running;animation-delay:.55s}
+@keyframes muncul{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.js .reveal.in{animation:none;opacity:1}}
+
+/* Sentuhan halus */
+.win{box-shadow:5px 5px 0 var(--navy),0 20px 44px #102a7a24}
+.btn,.card,.item,.dt__i,.sos a,.faq details{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,background-color .25s}
+.deco{animation-timing-function:ease-in-out}
+.kupu{opacity:.75;width:22px}
+@media(max-width:640px){
+  .melayang{right:8px;gap:7px}
+  .melayang a{width:40px;height:40px}
+  .win__title{font-size:16px}
+  .hero h1{font-size:40px}
+}
+@supports (animation-timeline:scroll()){
+  .taskbar::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--emas);transform-origin:left;animation:maju linear;animation-timeline:scroll(root)}
+  @keyframes maju{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* Galeri Drive */
+.embed{border-radius:18px;overflow:hidden;background:#fff}
+.embed__bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,#cfe0fb,#ffe3ea);border-bottom:3px solid var(--navy);font-weight:700}
+.embed__bar small{margin-left:auto;background:var(--navy);color:var(--emas);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.more .btn{border-radius:99px}
+
+/* Pertanyaan umum */
+.faq{counter-reset:faq}
+.faq details{border-radius:16px;overflow:hidden}
+.faq summary{counter-increment:faq;justify-content:flex-start}
+.faq summary::before{content:counter(faq);flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--emas);color:var(--navy);font:700 15px var(--f-pixel)}
+.faq summary::after{margin-left:auto}
+.faq details[open] p{animation:pop .3s both}
+.tanya{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--es);border-radius:16px;padding:16px}
+.ulang{background:none;border:1px solid #fff6;border-radius:99px;color:#fff;padding:6px 14px;cursor:pointer;font:500 14px var(--f-body)}

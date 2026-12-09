@@ -74,24 +74,54 @@
     burst(x, y);
   });
 
-  /* ---------- intro ---------- */
+  /* ---------- intro: kucing terbuka lalu masuk web ---------- */
+  var promo = C.promo && C.promo.aktif && C.promo.kode ? C.promo : null;
   (function () {
-    var boot = $("boot"), seen = false;
-    try { seen = !!sessionStorage.getItem("anfa-boot"); } catch (e) {}
-    if (C.intro === false || RM || seen) return;
-    boot.hidden = false;
-    document.body.classList.add("booting");
-    var done = false;
-    function off() {
-      if (done) return; done = true;
-      boot.classList.add("out");
+    var boot = $("boot"), akar = document.documentElement, timer = [], putaran = 0;
+    clearTimeout(window.anfaAman);
+    function nanti(fn, ms) { timer.push(setTimeout(fn, ms)); }
+    function stop() { timer.forEach(clearTimeout); timer = []; }
+    function selesai() {
+      stop();
+      akar.classList.remove("pakai-intro", "intro-buka");
+      boot.classList.remove("tampil", "terbuka");
       document.body.classList.remove("booting");
-      setTimeout(function () { boot.hidden = true; }, 300);
-      try { sessionStorage.setItem("anfa-boot", "1"); } catch (e) {}
     }
-    boot.addEventListener("click", off);
-    document.addEventListener("keydown", off, { once: true });
-    setTimeout(off, 1400);
+    function buka() {
+      if (boot.classList.contains("terbuka")) return;
+      stop();
+      boot.classList.add("tampil", "terbuka");
+      akar.classList.add("intro-buka");
+      document.body.classList.remove("booting");
+      nanti(selesai, 2200);
+    }
+    function mulai() {
+      stop();
+      var ini = ++putaran;
+      akar.classList.remove("intro-buka");
+      boot.classList.remove("tampil", "terbuka");
+      akar.classList.add("pakai-intro");
+      document.body.classList.add("booting");
+      // tunggu gambar siap supaya kucing tidak muncul patah-patah
+      var siap = Array.prototype.map.call(boot.querySelectorAll("img"), function (i) {
+        return i.decode ? i.decode().catch(function () {}) : null;
+      });
+      var jalan = false;
+      function main() {
+        if (jalan || ini !== putaran) return;
+        jalan = true;
+        void boot.offsetWidth;
+        boot.classList.add("tampil");
+        nanti(buka, 2600);
+      }
+      Promise.all(siap).then(main);
+      nanti(main, 1500);
+    }
+    boot.addEventListener("click", buka);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") selesai(); });
+    $("ulang").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "instant" }); mulai(); });
+    if (C.intro !== false && akar.classList.contains("pakai-intro")) mulai();
+    else selesai();
   })();
 
   /* ---------- jam taskbar (WIB) ---------- */
@@ -184,13 +214,14 @@
     $("bukaLabel").textContent = pb.label || "Harga Pembukaan";
     $("bukaCat").textContent = pb.catatan || "";
   }
-  if (C.promo && C.promo.aktif && C.promo.kode) {
+  if (promo && promo.tampilkan) {
     $("promo").hidden = false;
     $("promoJudul").textContent = C.promo.judul || "Promo";
     $("promoKet").textContent = C.promo.keterangan || "";
     $("promoKode").textContent = C.promo.kode;
   }
 
+  $("faqWa").href = waLink(C.wa.pesanUmum);
   /* ---------- kata berganti di judul ---------- */
   (function () {
     var words = C.kataKunci || [], mark = $("kata");
@@ -344,10 +375,13 @@
     if (/^\d{4}-\d{2}-\d{2}$/.test(tg)) {
       tgText = new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(tg + "T00:00:00Z"));
     }
+    var kode = $("fKode").value.trim();
+    var persen = promo && kode === promo.kode ? (promo.diskon || 0) : 0;
+    var potongan = Math.round(total * persen / 100);
     return {
-      items: items, total: total, tbd: tbd,
+      items: items, total: total - potongan, subtotal: total, potongan: potongan, persen: persen, tbd: tbd,
       nama: $("fNama").value.trim(), catatan: $("fCatatan").value.trim(),
-      kode: $("fKode").value.trim(), tenggat: tgText
+      kode: kode, tenggat: tgText
     };
   }
   function now() {
@@ -392,6 +426,7 @@
       if (i.text) wrap(i.text, W, "   ").forEach(function (x) { L.push(x); });
     });
     L.push(rep("-", W));
+    if (m.potongan) { L.push(pad("Subtotal", rp(m.subtotal))); L.push(pad("Diskon " + m.persen + "%", "-" + rp(m.potongan))); }
     L.push(pad("ESTIMASI", rp(m.total)));
     if (m.tbd) L.push("+ layanan lain (dibahas)");
     if (pb.aktif) L.push("* " + (pb.label || "Harga Pembukaan"));
@@ -422,6 +457,7 @@
       });
     }
     r.appendChild(sep());
+    if (m.potongan) { r.appendChild(row("Subtotal", rp(m.subtotal))); r.appendChild(row("Diskon " + m.persen + "%", "-" + rp(m.potongan))); }
     r.appendChild(row("ESTIMASI", rp(m.total), "tot"));
     if (m.tbd) r.appendChild(el("p", { class: "rc-note", text: "+ layanan lain (dibahas)" }));
     if (pb.aktif) r.appendChild(el("p", { class: "rc-note", text: "* " + (pb.label || "Harga Pembukaan") }));
@@ -507,9 +543,9 @@
     ]);
   }
   function embed(folderId, judul) {
-    return el("div", {}, [
-      el("div", { class: "embed" }, [el("iframe", { src: "https://drive.google.com/embeddedfolderview?id=" + folderId + "#grid", title: judul, loading: "lazy", referrerpolicy: "no-referrer" })]),
-      el("p", { class: "embed-note", text: "Klik file untuk membukanya. Kalau kosong, pastikan folder Drive dibagikan ke \"Siapa saja yang memiliki link\"." })
+    return el("div", { class: "embed" }, [
+      el("p", { class: "embed__bar" }, [icon("drive"), el("span", { text: judul.replace(" di Google Drive", "") }), el("small", { text: "Update otomatis" })]),
+      el("iframe", { src: "https://drive.google.com/embeddedfolderview?id=" + folderId + "#grid", title: judul, loading: "lazy", referrerpolicy: "no-referrer" })
     ]);
   }
   function listFolder(folder, key) {
@@ -573,7 +609,7 @@
     embedTitle: "Portofolio ANFA Visual di Google Drive"
   });
   section(drv.testimoni || {}, "testiBox", "testiDrive", "rail", "testimoni", {
-    judul: "Jadilah pelanggan pertama!",
+    judul: "Jadilah pelanggan kami",
     teks: "Testimoni pelanggan akan tampil di sini. Pesan sekarang dan jadi yang pertama.",
     label: "Pilih layanan", href: "#layanan",
     embedTitle: "Testimoni pelanggan ANFA Visual di Google Drive"

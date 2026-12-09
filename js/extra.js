@@ -78,19 +78,19 @@ var kata=["Meong! Mau desain apa?","Cek katalognya yuk!","Purr... chat WA aja","
 
 /* kupu-kupu: terbang bebas, mendatangi titik yang diketuk */
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var bugs=["#2fa4e7","#f5b800","#ff7ab6","#8b5cf6"].map(function(c){
+var bugs=["#2fa4e7","#ff7ab6"].map(function(c){
   var b=make("i","kupu",'<svg viewBox="0 0 11 9"><path fill="'+c+'" stroke="#102a7a" stroke-width=".3" d="M0 0h4v1h1v4h-1v3H2V7H1V3H0zM11 0H7v1H6v4h1v3h2V7h1V3h1z"/><path fill="#102a7a" d="M5 1h1v7H5z"/></svg>');
   b.setAttribute("aria-hidden","true");document.body.appendChild(b);return b;
 });
 function go(b,x,y){b.style.transform="translate("+x+"px,"+y+"px) rotate("+(Math.random()*40-20)+"deg)"}
 function roam(){
   bugs.forEach(function(b,i){
-    var dur=1200+Math.random()*800;
+    var dur=3200+Math.random()*1200;
     b.style.transition="transform "+dur+"ms cubic-bezier(.4,0,.2,1)";
     go(b,Math.random()*(innerWidth-40),70+Math.random()*(innerHeight-150));
   });
 }
-roam();setInterval(roam,3800);
+roam();setInterval(roam,4600);
 var i=0;addEventListener("pointerdown",function(e){
   var b=bugs[i++%bugs.length];
   b.style.transition="transform 700ms cubic-bezier(.2,.8,.2,1)";
